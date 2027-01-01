@@ -181,7 +181,7 @@ function blocksHTML(s) {
     if (b.kind === 'point') return '<div class="blk point"' + at + '><div class="p-term">' + wordsHTML(b.term, true) + '</div><p class="p-text">' + wordsHTML(b.text) + '</p></div>';
     if (b.kind === 'note') return '<div class="blk note"' + at + '><div class="n-head">' + IC.pen + ' از دفترچهٔ ادوارد</div><p class="n-text">' + wordsHTML(b.text) + '</p></div>';
     const sp = SP[b.speaker] || SP.quote;
-    return '<div class="blk dialogue"' + at + ' data-sp="' + esc(b.speaker) + '"><div class="d-head"><span class="d-ava">' + avaSVG(b.speaker, 36) + '</span><span class="d-name">' + esc(sp.name) + '</span><span class="d-voice">صدای ' + esc(sp.voice) + '</span></div><p class="d-text">«' + wordsHTML(b.text) + '»</p></div>';
+    return '<div class="blk dialogue"' + at + ' data-sp="' + esc(b.speaker) + '"><div class="d-head"><span class="d-ava">' + avaSVG(b.speaker, 36) + '</span><span class="d-name">' + esc(sp.name) + '</span></div><p class="d-text">«' + wordsHTML(b.text) + '»</p></div>';
   }).join('');
 }
 
@@ -259,7 +259,7 @@ function sectionHTML(s) {
     + '<header class="sec-head"><div class="sec-num-big">' + fa(String(s.id).padStart(2, '0')) + '</div><div><h1>' + esc(s.title) + '</h1><p class="sec-sum">' + esc(s.summary) + '</p></div></header>'
     + '<div class="sec-grid">'
     + '<aside class="sec-side">'
-    + '<div class="panel player-panel"><div class="pp-head"><div class="pp-who"><span class="pp-ava">' + avaSVG('narrator', 42) + '</span><div><b>پیام صوتی این بخش</b><small>روایت: راوی • صدای Kore</small></div></div><span class="pp-live" hidden><i></i>در حال پخش</span></div>'
+    + '<div class="panel player-panel"><div class="pp-head"><div class="pp-who"><span class="pp-ava">' + avaSVG('narrator', 42) + '</span><div><b>پیام صوتی این بخش</b><small>روایت: راوی</small></div></div><span class="pp-live" hidden><i></i>در حال پخش</span></div>'
     + voiceHTML(t, { big: true })
     + '<div class="pp-ctrl"><button class="skip-btn" type="button" data-skip="-10" aria-label="ده ثانیه عقب">' + skipSvg(-1) + '</button><button class="skip-btn" type="button" data-skip="10" aria-label="ده ثانیه جلو">' + skipSvg(1) + '</button></div>'
     + '<button class="pp-hint" type="button">' + IC.play + ' برای شروع پخش ضربه بزنید</button></div>'
@@ -295,13 +295,13 @@ function aboutHTML() {
     + '<section class="stats">' + stats.map((x) => '<div class="stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</section>'
     + '<div class="about-cols">'
     + '<section class="panel"><h3>' + IC.mic + ' شخصیت‌ها و صداها</h3><div class="sp-list">'
-    + spList.map((x) => { const sp = B.speakers[x.k]; return '<div class="sp-row"><span class="sp-ava" style="--sp:' + x.c + '">' + avaSVG(x.k, 46) + '</span><div><b>' + esc(sp.name) + '</b><small>' + x.d + '</small></div><span class="sp-voice">' + esc(sp.voice) + '</span></div>'; }).join('')
+    + spList.map((x) => { const sp = B.speakers[x.k]; return '<div class="sp-row"><span class="sp-ava" style="--sp:' + x.c + '">' + avaSVG(x.k, 46) + '</span><div><b>' + esc(sp.name) + '</b><small>' + x.d + '</small></div></div>'; }).join('')
     + '</div></section>'
     + '<section class="panel"><h3>' + IC.spark + ' چطور کار می‌کند؟</h3><div class="steps">'
     + '<div class="step"><b><i>۱</i> روی کارت بزن</b><p>متن بخش باز می‌شود و صدا همان لحظه شروع می‌شود؛ دقیقاً مثل یک ویس در پیام‌رسان‌ها.</p></div>'
     + '<div class="step"><b><i>۲</i> QR را اسکن کن</b><p>هر بخش کد QR مخصوص خودش را دارد؛ دوربین گوشی را بگیر تا همان صفحه باز شود.</p></div>'
     + '<div class="step"><b><i>۳</i> گوش کن و ادامه بده</b><p>با نوار موج جلو و عقب برو، سرعت را تغییر بده و با پایان هر بخش، بخش بعدی خودش پخش می‌شود.</p></div>'
-    + '</div><div class="tech-row"><span class="tech-pill">مدل صدا: <b>' + esc(B.meta.model) + '</b></span><span class="tech-pill">۵ صدا: <b>Kore · Puck · Charon · Fenrir · Orus</b></span><span class="tech-pill">اصلاح تلفظ: <b>اَهرم · الّاکُلَنگ</b></span><span class="tech-pill">بدون سرور، <b>آفلاین</b></span></div></section>'
+    + '</div></section>'
     + '</div>'
     + '<section class="panel"><h3 class="ph">' + IC.book + ' فهرست بخش‌ها</h3><div class="toc">' + toc + '</div></section>'
     + '<footer class="foot"><span>' + esc(B.title) + ' — ' + esc(B.subtitle) + '</span><a href="#/">بازگشت به کتابخانه</a></footer>';
