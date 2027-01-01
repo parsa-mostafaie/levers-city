@@ -600,6 +600,7 @@ window.addEventListener('hashchange', () => {
   const r = route();
   render(r);
   if (r.name === 'section') tryAutoplay(r.n);
+  if (location.hash === '#/full') loadTrack(trackFor('full'), true);
   closeModal();
 });
 
@@ -674,4 +675,5 @@ document.addEventListener('keydown', (e) => {
 // ---------- init ----------
 render(route());
 if (currentRoute.name === 'section') tryAutoplay(currentRoute.n);
+if (location.hash === '#/full') loadTrack(trackFor('full'), true);
 })();
